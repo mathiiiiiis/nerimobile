@@ -30,6 +30,7 @@ class Message {
   final int createdAt;
   final int? editedAt;
   final Embed? embed;
+  final Object? htmlEmbed;
   final List<ReplyMessage> replyMessages;
   final List<PartialMessage> quotedMessages;
 
@@ -43,6 +44,7 @@ class Message {
     required this.createdAt,
     this.editedAt,
     this.embed,
+    this.htmlEmbed,
     this.mentions = const [],
     this.replyMessages = const [],
     this.quotedMessages = const [],
@@ -58,6 +60,7 @@ class Message {
     createdBy: User.fromJson(json['createdBy']),
     mentions: (json['mentions'] as List).map((m) => User.fromJson(m)).toList(),
     embed: json['embed'] != null ? Embed.fromJson(json['embed']) : null,
+    htmlEmbed: json['htmlEmbed'],
     attachments: (json['attachments'] as List)
         .map((a) => Attachment.fromJson(a))
         .toList(),
@@ -83,6 +86,9 @@ class Message {
       embed: partial.containsKey("embed")
           ? (partial["embed"] != null ? Embed.fromJson(partial["embed"]) : null)
           : embed,
+      htmlEmbed: partial.containsKey("htmlEmbed")
+          ? partial["htmlEmbed"]
+          : htmlEmbed,
       replyMessages: replyMessages,
       quotedMessages: quotedMessages,
     );
