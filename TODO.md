@@ -110,6 +110,7 @@
 - [x] No `codeblock` or `blockquote` handling in `inline`
 - [x] Make links clickable
 - [x] Migrate everything to use App Tokens
+- [ ] Make HTML Embeds work
 - [ ] Allow Channel Mentions to be clicked
 - [ ] Render attachments inside a quote
 - [ ] Offer a reminder when tapping a future timestamp
